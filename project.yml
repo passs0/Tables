@@ -1,6 +1,6 @@
 name: Tables
 options:
-  bundleIdPrefix: com.passs0
+  bundleIdPrefix: com.tables
   deploymentTarget:
     macOS: "13.0"
   fileTypes:
@@ -11,8 +11,8 @@ settings:
     SWIFT_VERSION: "5.9"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
     ENABLE_HARDENED_RUNTIME: YES
-    MARKETING_VERSION: "2.0.1"
-    CURRENT_PROJECT_VERSION: "2.0.1"
+    MARKETING_VERSION: "2.0.2"
+    CURRENT_PROJECT_VERSION: "2.0.2"
     SWIFT_OPTIMIZATION_LEVEL: "-Osize"
     DEAD_CODE_STRIPPING: YES
     STRIP_INSTALLED_PRODUCT: YES
@@ -27,7 +27,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.passs0.tables
+        PRODUCT_BUNDLE_IDENTIFIER: com.tables.macos
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Tables"
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.productivity"
@@ -45,7 +45,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.passs0.tables.extension
+        PRODUCT_BUNDLE_IDENTIFIER: com.tables.macos.extension
         INFOPLIST_FILE: TablesExtension/Info.plist
         CODE_SIGN_ENTITLEMENTS: TablesExtension/TablesExtension.entitlements
         LD_RUNPATH_SEARCH_PATHS:
