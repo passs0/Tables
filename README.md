@@ -11,6 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-13.0%2B%20%7C%20Apple%20Silicon%20%26%20Intel-black?logo=apple" alt="macOS 13.0+" />
   <img src="https://img.shields.io/badge/framework-MailKit%20%7C%20SwiftUI-blue" alt="Frameworks" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" /></a>
 </p>
 
 <p align="center">
@@ -44,3 +45,7 @@ Enable **Tables** under **Mail → Settings → Extensions**, then click the tab
 ## Credits
 
 Built with [Google Antigravity](https://antigravity.google) — 100% AI-written code and UI, steered and tested by hand.
+
+## License
+
+[MIT](LICENSE)
