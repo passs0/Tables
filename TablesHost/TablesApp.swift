@@ -46,6 +46,17 @@ struct TablesApp: App {
             }
         }
         .windowResizability(.contentSize)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") {
+                    UpdateChecker.check(
+                        repo: "passs0/Tables",
+                        appName: "Tables",
+                        fallbackURL: URL(string: "https://github.com/passs0/Tables/actions")
+                    )
+                }
+            }
+        }
     }
 
     private var setupView: some View {
