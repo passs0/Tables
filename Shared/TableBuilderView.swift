@@ -31,6 +31,7 @@ struct TableBuilderView: View {
     @State private var selectedCol: Int = 0
     @State private var mode: EditorMode = .grid
     @State private var importText: String = ""
+    @State private var importError: String?
     @State private var copiedBanner: Bool = false
     @FocusState private var focusedCell: CellCoord?
 
@@ -83,7 +84,7 @@ struct TableBuilderView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .frame(width: 170)
+            .fixedSize()
         }
     }
 
@@ -133,16 +134,17 @@ struct TableBuilderView: View {
                 .accessibilityLabel("Delete Selected Column")
             }
 
-            Picker("", selection: $options.alignment) {
+            Picker("Alignment", selection: $options.alignment) {
                 ForEach(HTMLTableGenerator.CellAlignment.allCases) { alignment in
                     Image(systemName: alignment.symbolName)
                         .tag(alignment)
-                        .help("Align \(alignment.rawValue)")
+                        .accessibilityLabel("Align \(alignment.rawValue)")
                 }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .frame(width: 104)
+            .accessibilityLabel("Text Alignment")
+            .fixedSize()
 
             Spacer()
 
@@ -223,8 +225,8 @@ struct TableBuilderView: View {
             .multilineTextAlignment(options.alignment.textAlignment)
             .font(
                 isHeader
-                ? .system(size: 12.5, weight: .semibold)
-                : .system(size: 12.5, weight: .regular)
+                ? .callout.weight(.semibold)
+                : .callout
             )
             .foregroundStyle(isHeader ? options.theme.previewHeaderForeground : .primary)
             .padding(.horizontal, 10)
@@ -236,12 +238,6 @@ struct TableBuilderView: View {
                     .stroke(isSelected ? Color.accentColor : Color.clear, lineWidth: 1.5)
             )
             .focused($focusedCell, equals: coord)
-            .contentShape(Rectangle())
-            .onTapGesture {
-                selectedRow = row
-                selectedCol = col
-                focusedCell = coord
-            }
     }
 
     private var frameAlignment: Alignment {
@@ -303,7 +299,7 @@ struct TableBuilderView: View {
                 .foregroundStyle(.secondary)
 
             TextEditor(text: $importText)
-                .font(.system(size: 12, design: .monospaced))
+                .font(.callout.monospaced())
                 .scrollContentBackground(.hidden)
                 .padding(8)
                 .background(Color(nsColor: .textBackgroundColor))
@@ -314,18 +310,27 @@ struct TableBuilderView: View {
                 )
 
             HStack {
+                if let importError {
+                    Text(importError)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
                 Spacer()
                 Button {
                     let parsed = HTMLTableGenerator.parseText(importText)
                     if !parsed.isEmpty {
+                        importError = nil
                         cells = parsed
                         selectedRow = 0
                         selectedCol = 0
                         mode = .grid
+                    } else {
+                        importError = "Could not detect columns. Use tabs, commas, or Markdown pipes."
                     }
                 } label: {
                     Label("Load into Editor", systemImage: "tray.and.arrow.down")
                 }
+                .keyboardShortcut(.return, modifiers: .command)
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
                 .disabled(importText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -365,8 +370,9 @@ struct TableBuilderView: View {
             } label: {
                 Label(copiedBanner ? "Copied" : "Copy Table", systemImage: copiedBanner ? "checkmark" : "doc.on.doc")
             }
-            .keyboardShortcut(.return, modifiers: .command)
+            .keyboardShortcut(mode == .grid ? .return : KeyEquivalent("\0"), modifiers: .command)
             .buttonStyle(.borderedProminent)
+            .disabled(mode != .grid)
         }
     }
 
